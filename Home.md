@@ -1,7 +1,7 @@
 ## What is GPON Monitor
 GPON Monitor is an ASP.NET Core web application intended for quick diagnostic of [Dasan Netowrks](http://www.dasannetworks.com) GPON OLTs and related ONTs. 
 
-![Home Page screenshot]([[https://raw.githubusercontent.com/bartekkois/GPONMonitor/master/screenshot.jpg|alt=screenshot]])
+![GPON Monitor home page](https://raw.githubusercontent.com/bartekkois/GPONMonitor/master/screenshot.jpg)
 
 ## System requirements:
 * .NET Core compatible server ([https://www.microsoft.com/net/core](https://www.microsoft.com/net/core)),
