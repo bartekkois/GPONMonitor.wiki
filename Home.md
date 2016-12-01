@@ -1,5 +1,5 @@
 ## What is GPON Monitor
-GPON Monitor is an ASP.NET Core web application intended for quick diagnostic of [Dasan Netowrks](http://www.dasannetworks.com) GPON OLTs and related ONTs. 
+GPON Monitor is an ASP.NET Core web application intended for quick diagnostic of [Dasan Networks](http://www.dasannetworks.com) GPON OLTs and related ONTs. 
 
 ![GPON Monitor home page](https://raw.githubusercontent.com/bartekkois/GPONMonitor/master/screenshot.jpg)
 
@@ -30,7 +30,7 @@ sudo apt-get install supervisor nginx
 3. Donwload, unpack the latest version od GPONMonitor form [https://github.com/bartekkois/GPONMonitor/releases](https://github.com/bartekkois/GPONMonitor/releases) and restore dependencies
 ```bash
 curl -sSL -o dotnet.tar.gz https://github.com/bartekkois/GPONMonitor/releases/STH.tar.gz
-sudo mkdir -p /var/www_net_core/gpon_monitor && sudo tar zxf STH.tar.gz -C /var/www_net_core/gpon_monitor
+sudo mkdir -p /var/www_aspnetcore/GPONmonitor && sudo tar zxf STH.tar.gz -C /www_aspnetcore/GPONmonitor
 dotnet retore
 ```
 
@@ -71,12 +71,55 @@ dotnet retore
 
 
 5. Configure supervisor:
-`TODO`
+Change the default configuration in /etc/supervisor/conf.d/GPONMonitor.conf to: 
+```bash
+server {
+        listen 80 default_server;
+        listen [::]:80 default_server;
+        root /var/www_aspnetcore/GPONmonitor;
+        server_name _;
+
+        location / {
+                    proxy_pass http://localhost:5000;
+                    proxy_http_version 1.1;
+                    proxy_set_header Upgrade $http_upgrade;
+                    proxy_set_header Connection keep-alive;
+                    proxy_set_header Host $host;
+                    proxy_cache_bypass $http_upgrade;
+        }
+}
+```
+
+Restart supervisord:
+```bash
+service nginx restart
+```
 
 
-6. Configure nginx:
-`TODO`
+6. Configure and restart nginx:
+Change the default configuration in /etc/nginx/sites-available/default to: 
+```bash
+server {
+        listen 80 default_server;
+        listen [::]:80 default_server;
+        root /var/www_aspnetcore/GPONMonitor;
+        server_name _;
 
+        location / {
+                    proxy_pass http://localhost:5000;
+                    proxy_http_version 1.1;
+                    proxy_set_header Upgrade $http_upgrade;
+                    proxy_set_header Connection keep-alive;
+                    proxy_set_header Host $host;
+                    proxy_cache_bypass $http_upgrade;
+        }
+}
+```
+
+Restart nginx:
+```bash
+service nginx restart
+```
 
 ## Usage
 
