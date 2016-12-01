@@ -10,10 +10,12 @@ GPON Monitor is an ASP.NET Core web application intended for quick diagnostic of
 
 ## Installation and configuration
 1. Install .NET Core enviroment:
-```bash sudo apt-get install curl libunwind8 gettext
+```bash 
+sudo apt-get install curl libunwind8 gettext
 curl -sSL -o dotnet.tar.gz https://go.microsoft.com/fwlink/?LinkID=835021
 sudo mkdir -p /opt/dotnet && sudo tar zxf dotnet.tar.gz -C /opt/dotnet
-sudo ln -s /opt/dotnet/dotnet /usr/local/bin```
+sudo ln -s /opt/dotnet/dotnet /usr/local/bin
+```
 
 2. Install supervisor and nginx:
 `sudo apt-get install supervisor nginx`
