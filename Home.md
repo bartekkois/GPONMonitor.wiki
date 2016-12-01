@@ -10,7 +10,7 @@ GPON Monitor is an ASP.NET Core web application intended for quick diagnostic of
 
 ## Installation and configuration
 
-1. Install .NET Core enviroment:
+* Install .NET Core enviroment:
 ```bash 
 sudo apt-get install curl libunwind8 gettext
 curl -sSL -o dotnet.tar.gz https://go.microsoft.com/fwlink/?LinkID=835021
@@ -19,13 +19,13 @@ sudo ln -s /opt/dotnet/dotnet /usr/local/bin
 ```
 
 
-1. Install supervisor and nginx:
+* Install supervisor and nginx:
 ```bash
 sudo apt-get install supervisor nginx
 ```
 
 
-3. Donwload, unpack the latest version od GPONMonitor form [https://github.com/bartekkois/GPONMonitor/releases](https://github.com/bartekkois/GPONMonitor/releases) and restore dependencies
+* Donwload, unpack the latest version od GPONMonitor form [https://github.com/bartekkois/GPONMonitor/releases](https://github.com/bartekkois/GPONMonitor/releases) and restore dependencies
 ```bash
 curl -sSL -o dotnet.tar.gz https://github.com/bartekkois/GPONMonitor/releases/STH.tar.gz
 sudo mkdir -p /var/www_net_core/gpon_monitor && sudo tar zxf STH.tar.gz -C /var/www_net_core/gpon_monitor
@@ -33,7 +33,7 @@ dotnet retore
 ```
 
 
-4. Configure monitored OLTs in GPONMonitor/devicesconfiguration.json (name and SNMP related variables sh shown below). 
+* Configure monitored OLTs in GPONMonitor/devicesconfiguration.json (name and SNMP related variables sh shown below). 
 ```json
 {
   "DevicesConfiguration": {
@@ -68,11 +68,11 @@ dotnet retore
 ```
 
 
-5. Configure supervisor:
+* Configure supervisor:
 `TODO`
 
 
-6. Configure nginx:
+* Configure nginx:
 `TODO`
 
 
