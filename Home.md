@@ -73,21 +73,16 @@ dotnet retore
 5. Configure supervisor:
 Change the default configuration in /etc/supervisor/conf.d/GPONMonitor.conf to: 
 ```bash
-server {
-        listen 80 default_server;
-        listen [::]:80 default_server;
-        root /var/www_aspnetcore/GPONmonitor;
-        server_name _;
-
-        location / {
-                    proxy_pass http://localhost:5000;
-                    proxy_http_version 1.1;
-                    proxy_set_header Upgrade $http_upgrade;
-                    proxy_set_header Connection keep-alive;
-                    proxy_set_header Host $host;
-                    proxy_cache_bypass $http_upgrade;
-        }
-}
+[program:GPONMonitor]
+command=/usr/local/bin/dotnet /var/www_aspnetcore/GPONMonitor/GPONMonitor.dll
+directory=/var/www_aspnetcore/GPONMonitor
+autostart=true
+autorestart=true
+stderr_logfile=/var/log/GPONMonitor.err.log
+stdout_logfile=/var/log/GPONMonitor.out.log
+environment=ASPNETCORE_ENVIRONMENT=Production
+user=www-data
+stopsignal=INT
 ```
 
 Restart supervisord:
