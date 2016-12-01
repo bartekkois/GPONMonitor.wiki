@@ -10,7 +10,7 @@ GPON Monitor requires:
 * routable connection between server and monitored OLT.
 
 
-## Installation and configuration
+## Installation and configuration (for Linux Debian 8.0)
 
 1. Install .NET Core enviroment:
 ```bash 
