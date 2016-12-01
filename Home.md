@@ -36,7 +36,8 @@ dotnet retore
 ```
 
 
-### Configure monitored OLTs in GPONMonitor/devicesconfiguration.json (name and SNMP related variables sh shown below). 
+### Configure monitored OLTs 
+Configure monitored OLTs in GPONMonitor/devicesconfiguration.json (name and SNMP related variables as shown below). 
 ```json
 {
   "DevicesConfiguration": {
