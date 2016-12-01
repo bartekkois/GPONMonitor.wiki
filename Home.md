@@ -97,8 +97,8 @@ service supervisor restart
 Change the default configuration in /etc/nginx/sites-available/default to: 
 ```bash
 server {
-        listen 5000 default_server;
-        listen [::]:5000 default_server;
+        listen 5001 default_server;
+        listen [::]:5001 default_server;
         root /var/www_aspnetcore/GPONMonitor;
         server_name _;
 
