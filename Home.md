@@ -119,7 +119,7 @@ service nginx restart
 ```
 
 ## Usage
-Access GPON Monitor through your web browser at http://your_server_ip:5000
+Access GPON Monitor through your web browser at http://your_server_ip:5001
 
 ## Security considerations
 For security reasons we highly encourage NOT to expose this application to the public internet and to use it ONLY in your intranet or through the VPN. 
