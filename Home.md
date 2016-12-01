@@ -64,11 +64,11 @@ sudo apt-get install supervisor nginx
 ```
 
 
-4. Configure supervisor:
+5. Configure supervisor:
 `TODO`
 
 
-5. Configure nginx:
+6. Configure nginx:
 `TODO`
 
 
