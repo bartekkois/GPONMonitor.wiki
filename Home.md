@@ -9,6 +9,7 @@ GPON Monitor is an ASP.NET Core web application intended for quick diagnostic of
 
 
 ## Installation and configuration
+
 1. Install .NET Core enviroment:
 ```bash 
 sudo apt-get install curl libunwind8 gettext
@@ -17,13 +18,16 @@ sudo mkdir -p /opt/dotnet && sudo tar zxf dotnet.tar.gz -C /opt/dotnet
 sudo ln -s /opt/dotnet/dotnet /usr/local/bin
 ```
 
+
 2. Install supervisor and nginx:
 ```bash
 sudo apt-get install supervisor nginx
 ```
 
+
 3. Donwload and unpack the latest version od GPONMonitor form [https://github.com/bartekkois/GPONMonitor/releases](https://github.com/bartekkois/GPONMonitor/releases)
 `TODO`
+
 
 4. Configure monitored OLTs in GPONMonitor/devicesconfiguration.json (name and SNMP related variables sh shown below). 
 ```json
@@ -59,10 +63,14 @@ sudo apt-get install supervisor nginx
 } 
 ```
 
+
 4. Configure supervisor:
 `TODO`
+
 
 5. Configure nginx:
 `TODO`
 
+
 ## Usage
+
