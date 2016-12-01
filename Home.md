@@ -12,7 +12,7 @@ GPON Monitor requires:
 
 ## Installation and configuration (for Linux Debian 8.0)
 
-1. Install .NET Core enviroment:
+### Install .NET Core enviroment:
 ```bash 
 sudo apt-get install curl libunwind8 gettext
 curl -sSL -o dotnet.tar.gz https://go.microsoft.com/fwlink/?LinkID=835021
@@ -21,13 +21,13 @@ sudo ln -s /opt/dotnet/dotnet /usr/local/bin
 ```
 
 
-2. Install supervisor and nginx:
+### Install supervisor and nginx:
 ```bash
 sudo apt-get install supervisor nginx
 ```
 
 
-3. Donwload, unpack the latest version od GPONMonitor form [https://github.com/bartekkois/GPONMonitor/releases](https://github.com/bartekkois/GPONMonitor/releases) and restore dependencies
+### Download, unpack the latest version od GPONMonitor form [https://github.com/bartekkois/GPONMonitor/releases](https://github.com/bartekkois/GPONMonitor/releases) and restore dependencies
 ```bash
 curl -sSL -o dotnet.tar.gz https://github.com/bartekkois/GPONMonitor/releases/STH.tar.gz
 sudo mkdir -p /var/www_aspnetcore/GPONmonitor && sudo tar zxf STH.tar.gz -C /www_aspnetcore/GPONmonitor
@@ -35,7 +35,7 @@ dotnet retore
 ```
 
 
-4. Configure monitored OLTs in GPONMonitor/devicesconfiguration.json (name and SNMP related variables sh shown below). 
+### Configure monitored OLTs in GPONMonitor/devicesconfiguration.json (name and SNMP related variables sh shown below). 
 ```json
 {
   "DevicesConfiguration": {
@@ -70,7 +70,7 @@ dotnet retore
 ```
 
 
-5. Configure supervisor:
+### Configure supervisor:
 Change the default configuration in /etc/supervisor/conf.d/GPONMonitor.conf to: 
 ```bash
 [program:GPONMonitor]
@@ -91,12 +91,12 @@ service nginx restart
 ```
 
 
-6. Configure and restart nginx:
+### Configure and restart nginx:
 Change the default configuration in /etc/nginx/sites-available/default to: 
 ```bash
 server {
-        listen 80 default_server;
-        listen [::]:80 default_server;
+        listen 5000 default_server;
+        listen [::]:5000 default_server;
         root /var/www_aspnetcore/GPONMonitor;
         server_name _;
 
@@ -116,5 +116,5 @@ Restart nginx:
 service nginx restart
 ```
 
-## Usage
+### Access GPONMonitor through web browser at http://your_server_ip:5000
 
