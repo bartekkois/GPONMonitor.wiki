@@ -116,5 +116,6 @@ Restart nginx:
 service nginx restart
 ```
 
-### Access GPONMonitor through web browser at http://your_server_ip:5000
+### Usage
+Access GPONMonitor through your web browser at http://your_server_ip:5000
 
