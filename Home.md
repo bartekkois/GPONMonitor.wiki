@@ -1,14 +1,16 @@
 ## What is GPON Monitor
 GPON Monitor is an ASP.NET Core web application intended for quick diagnostic of Dasan Networks GPON OLTs and related ONTs. 
 
+
 ## System requirements:
 * .NET Core compatible server ([https://www.microsoft.com/net/core](https://www.microsoft.com/net/core)),
 * Dasan Networks OLT running software version 6.xx or higher with configured SNMP service,
 * routable connection between server and monitored OLT.
 
+
 ## Installation and configuration
 1. Install .NET Core enviroment:
-```sudo apt-get install curl libunwind8 gettext
+```bash sudo apt-get install curl libunwind8 gettext
 curl -sSL -o dotnet.tar.gz https://go.microsoft.com/fwlink/?LinkID=835021
 sudo mkdir -p /opt/dotnet && sudo tar zxf dotnet.tar.gz -C /opt/dotnet
 sudo ln -s /opt/dotnet/dotnet /usr/local/bin```
