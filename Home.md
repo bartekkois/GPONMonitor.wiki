@@ -19,7 +19,7 @@ sudo ln -s /opt/dotnet/dotnet /usr/local/bin
 ```
 
 
-2. Install supervisor and nginx:
+1. Install supervisor and nginx:
 ```bash
 sudo apt-get install supervisor nginx
 ```
