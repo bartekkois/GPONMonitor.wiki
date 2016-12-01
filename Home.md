@@ -86,9 +86,9 @@ user=www-data
 stopsignal=INT
 ```
 
-Restart supervisord:
+Restart supervisor:
 ```bash
-service nginx restart
+service supervisor restart
 ```
 
 
