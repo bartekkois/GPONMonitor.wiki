@@ -25,8 +25,12 @@ sudo apt-get install supervisor nginx
 ```
 
 
-3. Donwload and unpack the latest version od GPONMonitor form [https://github.com/bartekkois/GPONMonitor/releases](https://github.com/bartekkois/GPONMonitor/releases)
-`TODO`
+3. Donwload, unpack the latest version od GPONMonitor form [https://github.com/bartekkois/GPONMonitor/releases](https://github.com/bartekkois/GPONMonitor/releases) and restore dependencies
+```bash
+curl -sSL -o dotnet.tar.gz https://github.com/bartekkois/GPONMonitor/releases/STH.tar.gz
+sudo mkdir -p /var/www_net_core/gpon_monitor && sudo tar zxf STH.tar.gz -C /var/www_net_core/gpon_monitor
+dotnet retore
+```
 
 
 4. Configure monitored OLTs in GPONMonitor/devicesconfiguration.json (name and SNMP related variables sh shown below). 
