@@ -9,7 +9,7 @@ GPON Monitor requires:
 * Dasan Networks OLT running software version 6.xx or higher with configured SNMP service,
 * routable connection between server and monitored OLT.
 
-Supported ONUs:
+Currently supported ONUs:
 * Dasan Networks: H645B, H665, H665G, H640GW-02, H660GW, H680GW.
 
 
@@ -137,4 +137,4 @@ For security reasons we highly encourage NOT to expose this application to the p
 
 ## Other notes
 * Changes in devicesconfiguration.json requires application to be restarted via supervisor.
-* All '_' signs in ONUs descriptions are automatically to space in order to deal with spaces in OLT CLI.
+* All underscore signs '_' in ONUs descriptions are automatically changed to space in order to deal with spaces in OLT CLI.
