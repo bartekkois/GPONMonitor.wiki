@@ -5,9 +5,12 @@ GPON Monitor is an ASP.NET Core web application intended for quick diagnostic of
 
 ## System requirements:
 GPON Monitor requires:
-* .NET Core 1.1.0 compatible server ([https://www.microsoft.com/net/core](https://www.microsoft.com/net/core)),
+* .NET Core >1.1.0 compatible server ([https://www.microsoft.com/net/core](https://www.microsoft.com/net/core)),
 * Dasan Networks OLT running software version 6.xx or higher with configured SNMP service,
 * routable connection between server and monitored OLT.
+
+Supported ONUs:
+* Dasan Networks: H645B, H665, H665G, H640GW-02, H660GW, H680GW.
 
 
 ## Installation and configuration (for Linux Debian 8.0)
@@ -27,7 +30,7 @@ sudo apt-get install supervisor nginx
 ```
 
 
-### Install GPON Monitor binaries
+### Install GPON Monitor binaries (FIX!!!!)
 Download, unpack the latest version od GPONMonitor form [https://github.com/bartekkois/GPONMonitor/releases](https://github.com/bartekkois/GPONMonitor/releases) and restore dependencies
 ```bash
 curl -sSL -o dotnet.tar.gz https://github.com/bartekkois/GPONMonitor/releases/STH.tar.gz
@@ -118,8 +121,20 @@ Restart nginx:
 service nginx restart
 ```
 
+
+## Upgrade
+To upgrade application simply stop the supervisor, change GPONMonitor binaries while preserving devicesconfiguration.json and start supervisor. 
+
+
 ## Usage
 Access GPON Monitor through your web browser at http://your_server_ip:5001
 
+
+
 ## Security considerations
 For security reasons we highly encourage NOT to expose this application to the public internet and to use it ONLY in your intranet or through the VPN. 
+
+
+## Other notes
+* Changes in devicesconfiguration.json requires application to be restarted via supervisor.
+* All '_' signs in ONUs descriptions are automatically to space in order to deal with spaces in OLT CLI.
