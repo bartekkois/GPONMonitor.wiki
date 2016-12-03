@@ -33,9 +33,10 @@ sudo apt-get install supervisor nginx
 ### Install GPON Monitor binaries (FIX!!!!)
 Download, unpack the latest version od GPONMonitor form [https://github.com/bartekkois/GPONMonitor/releases](https://github.com/bartekkois/GPONMonitor/releases) and restore dependencies
 ```bash
-curl -sSL -o dotnet.tar.gz https://github.com/bartekkois/GPONMonitor/releases/STH.tar.gz
-sudo mkdir -p /var/www_aspnetcore/GPONmonitor && sudo tar zxf STH.tar.gz -C /www_aspnetcore/GPONmonitor
-dotnet retore
+sudo mkdir -p /var/www_aspnetcore/GPONMonitor
+cd /var/www_aspnetcore
+curl -sSL -o GPONMonitor-1.0.0.zip https://github.com/bartekkois/GPONMonitor/releases/download/1.0.0/GPONMonitor-1.0.0.zip
+sudo unzip GPONMonitor-1.0.0.zip  -d /var/www_aspnetcore/GPONMonitor
 ```
 
 
