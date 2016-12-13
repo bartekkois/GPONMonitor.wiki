@@ -76,7 +76,7 @@ Configure monitored OLTs in GPONMonitor/devicesconfiguration.json (name and SNMP
 ```
 
 
-### Configure supervisor:
+### Configure and restart supervisor:
 Change the default configuration in /etc/supervisor/conf.d/GPONMonitor.conf to: 
 ```bash
 [program:GPONMonitor]
@@ -123,13 +123,12 @@ service nginx restart
 ```
 
 
-## Upgrade
-To upgrade application simply stop the supervisor, change GPONMonitor binaries while preserving devicesconfiguration.json and start supervisor. 
-
-
 ## Usage
 Access GPON Monitor through your web browser at http://your_server_ip:5001
 
+
+## Upgrade
+To upgrade application simply stop the supervisor, change GPONMonitor binaries while preserving devicesconfiguration.json and start supervisor. 
 
 
 ## Security considerations
