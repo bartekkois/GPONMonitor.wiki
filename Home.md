@@ -136,5 +136,5 @@ For security reasons we highly encourage NOT to expose this application to the p
 
 
 ## Other notes
-* Changes in devicesconfiguration.json requires application to be restarted via supervisor.
-* All underscore signs '_' in ONUs descriptions are automatically changed to space in order to deal with spaces in OLT CLI.
+* Changes in the devicesconfiguration.json requires application to be restarted via supervisor.
+* Any underscore sign '_' in ONUs descriptions is automatically changed to space in order to deal with spaces in the OLT CLI.
