@@ -139,6 +139,6 @@ For security reasons we highly encourage NOT to expose this application to the p
 * Changes in the devicesconfiguration.json requires application to be restarted via supervisor.
 * Any underscore sign '_' in ONUs descriptions is automatically changed to space in order to deal with spaces in the OLT CLI.
 * ONUs can by filtered by the ONU Port ID and ONU ID using an underscore operator 
-(e.g. **3._** - shows all ONUs on Port 3, 
-**3.1_** - shows all ONUs on Port 3 with ID beginning with 1, 
-**3._User** - shows all ONUs on Port 3 containing "user" in their name).
+(e.g. `3._` - shows all ONUs on Port 3, 
+`3.1_` - shows all ONUs on Port 3 with ID beginning with 1, 
+`3._User` - shows all ONUs on Port 3 containing "user" in their name).
