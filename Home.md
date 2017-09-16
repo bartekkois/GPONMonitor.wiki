@@ -15,7 +15,8 @@ Currently supported ONUs:
 
 ## Installation and configuration (for Linux Debian 8.0)
 
-### Install .NET Core enviroment:
+### Install .NET Core enviroment 
+Install the latest version of .NET Core ([https://www.microsoft.com/net/core#linuxdebian](https://www.microsoft.com/net/core#linuxdebian)):
 ```bash 
 sudo apt-get update
 sudo apt-get install curl libunwind8 gettext apt-transport-https
