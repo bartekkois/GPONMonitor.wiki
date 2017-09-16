@@ -5,7 +5,7 @@ GPON Monitor is an ASP.NET Core web application intended for quick diagnostic of
 
 ## System requirements:
 GPON Monitor requires:
-* .NET Core >1.1.0 compatible server ([https://www.microsoft.com/net/core](https://www.microsoft.com/net/core)),
+* .NET Core >=2.0.0 compatible server ([https://www.microsoft.com/net/core](https://www.microsoft.com/net/core)),
 * Dasan Networks OLT running software version 6.xx or higher with configured SNMP service (RW access),
 * routable connection between server and monitored OLT.
 
@@ -17,10 +17,13 @@ Currently supported ONUs:
 
 ### Install .NET Core enviroment:
 ```bash 
-sudo apt-get install curl libunwind8 gettext
-curl -sSL -o dotnet.tar.gz https://go.microsoft.com/fwlink/?LinkID=835021
-sudo mkdir -p /opt/dotnet && sudo tar zxf dotnet.tar.gz -C /opt/dotnet
-sudo ln -s /opt/dotnet/dotnet /usr/local/bin
+sudo apt-get update
+sudo apt-get install curl libunwind8 gettext apt-transport-https
+curl https://packages.microsoft.com/keys/microsoft.asc | gpg --dearmor > microsoft.gpg
+sudo mv microsoft.gpg /etc/apt/trusted.gpg.d/microsoft.gpg
+sudo sh -c 'echo "deb [arch=amd64] https://packages.microsoft.com/repos/microsoft-debian-jessie-prod jessie main" > /etc/apt/sources.list.d/dotnetdev.list'
+sudo apt-get update
+sudo apt-get install dotnet-sdk-2.0.0
 ```
 
 
@@ -35,8 +38,8 @@ Download, unpack the latest version od GPONMonitor form [https://github.com/bart
 ```bash
 sudo mkdir -p /var/www_aspnetcore/GPONMonitor
 cd /var/www_aspnetcore
-curl -sSL -o GPONMonitor-1.0.0.zip https://github.com/bartekkois/GPONMonitor/releases/download/1.0.0/GPONMonitor-1.0.0.zip
-sudo unzip GPONMonitor-1.0.0.zip  -d /var/www_aspnetcore/GPONMonitor
+curl -sSL -o GPONMonitor-1.0.3.zip https://github.com/bartekkois/GPONMonitor/releases/download/1.0.3/GPONMonitor-1.0.3.zip
+sudo unzip GPONMonitor-1.0.3.zip  -d /var/www_aspnetcore/GPONMonitor
 ```
 
 
