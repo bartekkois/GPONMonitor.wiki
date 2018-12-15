@@ -13,7 +13,7 @@ Currently supported ONUs:
 * Dasan Networks: H645B, H665, H665G, H640G, H640GW-02, H660GW, H680GW.
 
 
-## Installation and configuration (for Linux Debian 8.0)
+## Installation and configuration (for Linux Debian 9)
 
 ### Install .NET Core enviroment 
 Install the latest version of .NET Core ([https://www.microsoft.com/net/core#linuxdebian](https://www.microsoft.com/net/core#linuxdebian)):
