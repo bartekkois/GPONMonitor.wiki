@@ -7,7 +7,7 @@ GPON Monitor is an ASP.NET Core web application intended for quick diagnostic of
 * Dasan Networks: H645B, H665, H665G, H640G, H640GW-02, H660GW, H660GM, H680GW.
 
 ## Installation and configuration (for Linux Debian 9)
-## System requirements:
+### System requirements:
 GPON Monitor requires:
 * .NET Core >=2.2.0 compatible server ([https://www.microsoft.com/net/core](https://www.microsoft.com/net/core)),
 * Dasan Networks OLT running software version 6.xx or higher with configured SNMP service (RW access),
