@@ -3,17 +3,15 @@ GPON Monitor is an ASP.NET Core web application intended for quick diagnostic of
 
 ![GPON Monitor home page](https://raw.githubusercontent.com/bartekkois/GPONMonitor/master/screenshot.jpg)
 
+## Currently supported ONUs:
+* Dasan Networks: H645B, H665, H665G, H640G, H640GW-02, H660GW, H660GM, H680GW.
+
+## Installation and configuration (for Linux Debian 9)
 ## System requirements:
 GPON Monitor requires:
 * .NET Core >=2.2.0 compatible server ([https://www.microsoft.com/net/core](https://www.microsoft.com/net/core)),
 * Dasan Networks OLT running software version 6.xx or higher with configured SNMP service (RW access),
 * routable connection between server and monitored OLT.
-
-Currently supported ONUs:
-* Dasan Networks: H645B, H665, H665G, H640G, H640GW-02, H660GW, H660GM, H680GW.
-
-
-## Installation and configuration (for Linux Debian 9)
 
 ### Install .NET Core enviroment 
 Install the latest version of .NET Core ([https://www.microsoft.com/net/core#linuxdebian](https://www.microsoft.com/net/core#linuxdebian)):
@@ -127,6 +125,27 @@ Restart nginx:
 service nginx restart
 ```
 
+
+## Installation and configuration (for Docker Compose)
+## System requirements:
+GPON Monitor requires:
+* Docker Compose compatible server ([https://docs.docker.com/compose/](https://docs.docker.com/compose/)),
+* Dasan Networks OLT running software version 6.xx or higher with configured SNMP service (RW access),
+* routable connection between server and monitored OLT.
+
+### Prepare the environment
+```bash
+mkdir /docker
+mkdir /docker/GPONMonitor
+wget https://raw.githubusercontent.com/bartekkois/GPONMonitor/master/src/GPONMonitor/devicesconfiguration.json -o /docker/GPONMonitor/devicesconfiguration.json
+wget https://raw.githubusercontent.com/bartekkois/GPONMonitor/master/docker-compose.deploy.yml -o /docker/GPONMonitor/docker-compose.deploy.yml
+```
+### Configure monitored OLTs in /docker/GPONMonitor/devicesconfiguration.json (name and SNMP related variables)
+
+### Start the container
+```bash
+docker-compose -f /docker/GPONMonitor/docker-compose.deploy.yml up -d
+```
 
 ## Usage
 Access GPON Monitor through your web browser at http://your_server_ip:5001
