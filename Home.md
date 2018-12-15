@@ -127,7 +127,7 @@ service nginx restart
 
 
 ## Installation and configuration (for Docker Compose)
-## System requirements:
+### System requirements:
 GPON Monitor requires:
 * Docker Compose compatible server ([https://docs.docker.com/compose/](https://docs.docker.com/compose/)),
 * Dasan Networks OLT running software version 6.xx or higher with configured SNMP service (RW access),
@@ -140,7 +140,7 @@ mkdir /docker/GPONMonitor
 wget https://raw.githubusercontent.com/bartekkois/GPONMonitor/master/src/GPONMonitor/devicesconfiguration.json -o /docker/GPONMonitor/devicesconfiguration.json
 wget https://raw.githubusercontent.com/bartekkois/GPONMonitor/master/docker-compose.deploy.yml -o /docker/GPONMonitor/docker-compose.deploy.yml
 ```
-### Configure monitored OLTs in /docker/GPONMonitor/devicesconfiguration.json (name and SNMP related variables)
+Configure monitored OLTs in /docker/GPONMonitor/devicesconfiguration.json (name and SNMP related variables)
 
 ### Start the container
 ```bash
