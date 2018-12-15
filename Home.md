@@ -137,8 +137,8 @@ GPON Monitor requires:
 ```bash
 mkdir /docker
 mkdir /docker/GPONMonitor
-wget https://raw.githubusercontent.com/bartekkois/GPONMonitor/master/src/GPONMonitor/devicesconfiguration.json -o /docker/GPONMonitor/devicesconfiguration.json
-wget https://raw.githubusercontent.com/bartekkois/GPONMonitor/master/docker-compose.deploy.yml -o /docker/GPONMonitor/docker-compose.deploy.yml
+wget https://raw.githubusercontent.com/bartekkois/GPONMonitor/master/src/GPONMonitor/devicesconfiguration.json -P /docker/GPONMonitor
+wget https://raw.githubusercontent.com/bartekkois/GPONMonitor/master/docker-compose.deploy.yml -P /docker/GPONMonitor
 ```
 Configure monitored OLTs in /docker/GPONMonitor/devicesconfiguration.json (name and SNMP related variables)
 
