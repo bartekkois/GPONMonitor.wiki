@@ -9,7 +9,7 @@ GPON Monitor is an ASP.NET Core web application intended for quick diagnostic of
 ## Installation and configuration (for Linux Debian 9)
 ### System requirements:
 GPON Monitor requires:
-* .NET Core >=2.2.0 compatible server ([https://www.microsoft.com/net/core](https://www.microsoft.com/net/core)),
+* .NET Core >=5.0.0 compatible server ([https://www.microsoft.com/net/core](https://www.microsoft.com/net/core)),
 * Dasan Networks OLT running software version 6.xx or higher with configured SNMP service (RW access),
 * routable connection between server and monitored OLT.
 
