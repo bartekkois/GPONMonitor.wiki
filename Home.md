@@ -5,13 +5,13 @@ GPON Monitor is an ASP.NET Core web application intended for quick diagnostic of
 
 ## Currently supported ONUs:
 * Dasan Netowrks: H640G, H640GW-02, H645B, H645G, H660GM, H660GM-A, H660GW, H660RM, H665C, H665G, H665, H680GW
-* Halny: HL-1GE2, HL-1GE, HL-1G, HL-1GC, HL-1GR, HL-2GRV, HL-4GMV2, HL-4GMV3, HL-4GMV4, HL-4GMV, HL-4GMVR, HL-4G, HL-4GQV, HL-4GQVS, HL-4GXV, HL-GSFP
+* Halny: HL-1GE2, HL-1GE, HL-1G, HL-1GE HL-1GC, HL-1GR, HL-2GRV, HL-4GMV2, HL-4GMV3, HL-4GMV4, HL-4GMV, HL-4GMVR, HL-4G, HL-4GQV, HL-4GQVS, HL-4GXV, HL-4GXV-F, HL-4GXV-F, HL-4BX3V-F, HL-GSFP
 * Leox: LXT-010G-D, LXT-011G-D, LXT-240G-C1, LXT-010S-H, LXT-010H-D.
 
-## Installation and configuration (for Linux Debian 11)
+## Installation and configuration (for Linux Debian 21)
 ### System requirements:
 GPON Monitor requires:
-* .NET Core >=7.0.0 compatible server ([https://www.microsoft.com/net/core](https://www.microsoft.com/net/core)),
+* .NET Core >=9.0.0 compatible server ([https://www.microsoft.com/net/core](https://www.microsoft.com/net/core)),
 * Dasan Networks OLT running software version 6.xx or higher with configured SNMP service (RW access),
 * routable connection between server and monitored OLT.
 
@@ -21,7 +21,7 @@ Install the latest version of .NET Core ([https://docs.microsoft.com/pl-pl/dotne
 sudo apt-get update; \
   sudo apt-get install -y apt-transport-https && \
   sudo apt-get update && \
-  sudo apt-get install -y aspnetcore-runtime-7.0
+  sudo apt-get install -y aspnetcore-runtime-9.0
 ```
 
 
@@ -36,8 +36,8 @@ Download, unpack the latest version od GPONMonitor form [https://github.com/bart
 ```bash
 sudo mkdir -p /var/www_aspnetcore/GPONMonitor
 cd /var/www_aspnetcore
-curl -sSL -o GPONMonitor-1.0.14.zip https://github.com/bartekkois/GPONMonitor/releases/download/1.0.11/GPONMonitor-1.0.14.zip
-sudo unzip GPONMonitor-1.0.14.zip  -d /var/www_aspnetcore/GPONMonitor
+curl -sSL -o GPONMonitor-1.0.16.zip https://github.com/bartekkois/GPONMonitor/releases/download/1.0.11/GPONMonitor-1.0.16.zip
+sudo unzip GPONMonitor-1.0.16.zip  -d /var/www_aspnetcore/GPONMonitor
 ```
 
 
@@ -54,6 +54,7 @@ Configure monitored OLTs in GPONMonitor/devicesconfiguration.json (name and SNMP
         "SnmpVersion": "2",
         "SnmpCommunity": "public",
         "SnmpTimeout": 6000,
+        "CommandProtectionPassword": "passwOrd",
         "SnmpV3Credentials": {
           "AuthenticationUsername": "",
           "AuthenticationType": "",   // supported types: SHA1, MD5
@@ -70,6 +71,7 @@ Configure monitored OLTs in GPONMonitor/devicesconfiguration.json (name and SNMP
         "SnmpVersion": "2",
         "SnmpCommunity": "public",
         "SnmpTimeout": 6000,
+        "CommandProtectionPassword": "passwOrd",
         "SnmpV3Credentials": {
           "AuthenticationUsername": "",
           "AuthenticationType": "",   // supported types: SHA1, MD5
@@ -86,6 +88,7 @@ Configure monitored OLTs in GPONMonitor/devicesconfiguration.json (name and SNMP
         "SnmpVersion": "3",
         "SnmpCommunity": "public",
         "SnmpTimeout": 6000,
+        "CommandProtectionPassword": "passwOrd",
         "SnmpV3Credentials": {
           "AuthenticationUsername": "username",
           "AuthenticationType": "SHA1",   // supported types: SHA1, MD5
